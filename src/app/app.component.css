@@ -1,0 +1,45 @@
+.page {
+    padding: 16px;
+    font-family: Arial, sans-serif;
+  }
+  
+  .page__title {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  
+  .users__grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+  
+  .user-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+  
+  .user-card__avatar {
+    width: 96px;
+    border-radius: 50%;
+  }
+  
+  .user-card__name {
+    margin: 12px 0 4px;
+  }
+  
+  .user-card__weather {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  @media (max-width: 600px) {
+    .page {
+      padding: 8px;
+    }
+  }

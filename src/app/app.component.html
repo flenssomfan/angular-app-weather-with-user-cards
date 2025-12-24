@@ -1,0 +1,57 @@
+<div class="page">
+  <h1 class="page__title">Users & Weather</h1>
+
+  <div class="page__loader" *ngIf="loading">
+    <div class="spinner"></div> 
+    Loading data from APIs...
+  </div>
+
+  <div class="page__error" *ngIf="error">
+    Oops! Something went wrong. Please try again later.
+  </div>
+
+  <div class="users" *ngIf="!loading && !error">
+    <div class="users__grid">
+      
+      <div class="user-card" *ngFor="let item of data">
+        <img class="user-card__avatar" [src]="item.user.picture.large" alt="User photo" />
+
+        <h3 class="user-card__name">
+          {{ item.user.name.first }} {{ item.user.name.last }}
+        </h3>
+
+        <p class="user-card__text">{{ item.user.gender }} | {{ item.user.dob.age }} years</p>
+        <p class="user-card__text">
+          {{ item.user.location.city }}, {{ item.user.location.country }}
+        </p>
+
+        <a class="user-card__email" href="mailto:{{ item.user.email }}">
+          {{ item.user.email }}
+        </a>
+
+        <div class="user-card__weather" *ngIf="item.weather; else noWeather">
+          <hr />
+          <span class="user-card__icon">
+            {{ weatherIcon(item.weather.daily.weathercode[0]) }}
+          </span>
+          <div class="user-card__temp">
+            <strong>Now: {{ item.weather.current_weather.temperature }}°C</strong>
+          </div>
+          <div class="user-card__range">
+            Min: {{ item.weather.daily.temperature_2m_min[0] }}°C / 
+            Max: {{ item.weather.daily.temperature_2m_max[0] }}°C
+          </div>
+        </div>
+
+        <ng-template #noWeather>
+          <div class="user-card__weather-error">
+            <hr />
+            <p>Weather unavailable</p>
+            <small>(Rate limit reached)</small>
+          </div>
+        </ng-template>
+
+      </div>
+    </div>
+  </div>
+</div>
